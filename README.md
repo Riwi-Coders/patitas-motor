@@ -181,3 +181,26 @@ Promedios: urgencias (10 + 15 + 0) / 3 ≈ **8,33 min**; generales (0 + 75 + 80 
 node src/simulacion.js
 node pruebas/simulacion.js
 ```
+
+## Día 2 — Recepción, colas y pilas
+
+### MiniReto 7 — Dos pilas: deshacer y rehacer
+
+`Pila` (LIFO) usa nodos y una referencia al **tope**: `apilar` y `desapilar` solo tocan el tope, así que son O(1). En pila vacía devuelven `null`.
+
+`Editor` trabaja sobre `RegistroClinico` con dos pilas. Cada acción guarda qué cambió, en qué mascota y en qué posición estaba. Deshacer aplica lo contrario y pasa la acción a la pila de rehacer; una acción nueva vacía la pila de rehacer. Al deshacer una eliminación intermedia, la atención vuelve al lugar que ocupaba (`insertarEnPosicion`).
+
+| Paso | Acción | Historial | Pila deshacer | Pila rehacer |
+|---:|---|---|---:|---:|
+| 1 | agregar A | [A] | 1 | 0 |
+| 2 | agregar B | [A, B] | 2 | 0 |
+| 3 | eliminar A | [B] | 3 | 0 |
+| 4 | deshacer | [A, B] | 2 | 1 |
+| 5 | deshacer | [A] | 1 | 2 |
+| 6 | rehacer | [A, B] | 2 | 1 |
+| 7 | agregar C | [A, B, C] | 3 | 0 |
+| 8 | rehacer | [A, B, C] | 3 | 0 |
+
+```bash
+node pruebas/editor.js
+```

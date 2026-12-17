@@ -102,6 +102,28 @@ class ListaEnlazada {
         this.tamanio--;
         return actual.dato;
     }
+
+    indiceDe(condicion){
+        let actual = this.cabeza;
+        let indice = 0;
+        while (actual !== null){
+            if (condicion(actual.dato)) return indice;
+            actual = actual.siguiente;
+            indice++;
+        }
+        return -1;
+    }
+
+    insertarEnPosicion(indice, dato){
+        if (indice <= 0 || this.estaVacia()) { this.agregarAlInicio(dato); return; }
+        if (indice >= this.tamanio) { this.agregarAlFinal(dato); return; }
+        let anterior = this.cabeza;
+        for (let i = 0; i < indice - 1; i++) anterior = anterior.siguiente;
+        const nuevoNodo = new Nodo(dato);
+        nuevoNodo.siguiente = anterior.siguiente;
+        anterior.siguiente = nuevoNodo;
+        this.tamanio++;
+    }
 }
 
 module.exports = ListaEnlazada;
