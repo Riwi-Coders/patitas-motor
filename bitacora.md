@@ -34,3 +34,9 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 - ¿Qué usé, cambié o descarté? Usé la estructura de pruebas con una lista nueva por caso.
   Cambié pruebas/nodos.js para cortar el enlace de la cabeza. Mi código de ListaEnlazada
   no cambió.
+
+### MiniReto 3:
+  Usé Claude en modo acelerado para el MR3: me dio el código de buscar, insertarDespuesDe y eliminar. Comprobé con pruebas/insertar-eliminar.js (seis situaciones). Aprendí que al insertar hay que enlazar primero el nodo nuevo con el sucesor, y que al eliminar hay casos aparte para cabeza, cola y único nodo.
+
+### MiniReto 4:
+  Usé Claude en modo acelerado para RegistroClinico y la lógica de ultimaVacunacion. Comprobé con node src/reporte.js los totales de la guía (275.000, 265.000, 280.000) y con una prueba de dos vacunas. Aprendí que buscar devuelve la primera coincidencia, así que para la última vacuna hay que recorrer y guardar la más reciente. También que el costo 0 no se descarta al contar atenciones.

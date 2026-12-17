@@ -116,3 +116,19 @@ Seis situaciones probadas en `pruebas/eliminar.js`: vacía, único nodo, cabeza,
 | `insertarDespuesDe` | O(n) buscar + O(1) enlazar |
 | `eliminar` cabeza | O(1) |
 | `eliminar` medio o cola | O(n) |
+
+### MiniReto 4 — Una lista por mascota
+
+`RegistroClinico` usa un `Map` (clave: nombre de la mascota, valor: su `ListaEnlazada`). `registrarAtencion` crea el historial la primera vez que aparece la mascota y agrega cada atención al final.
+
+`buscar` devuelve la primera coincidencia, que sería la vacuna más antigua. Por eso `ultimaVacunacion` recorre el historial guardando la vacunación más reciente y luego usa `buscar` con una condición que identifica esa atención concreta.
+
+El contador de atenciones y la suma de dinero responden preguntas distintas: el control posquirúrgico de Mía (costo 0) cuenta como atención.
+
+| Operación | Lista con cabeza y cola | Arreglo de JavaScript |
+|---|---|---|
+| Agregar al final | O(1) | O(1) amortizado |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder al elemento k | O(k), hasta O(n) | O(1) por índice |
+| Buscar por condición | O(n) peor caso | O(n) peor caso |
+| Quitar la primera atención | O(1) al mover la cabeza | O(n) con `shift` |
