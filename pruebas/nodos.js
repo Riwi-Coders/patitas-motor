@@ -41,15 +41,14 @@ function recorrerAtenciones(cabeza) {
     console.log("Costo total:", costoTotal);
 }
 
-// Prueba 1: cadena completa
-console.log("\n--- Cadena completa ---");
+// Prueba 2: cortar el enlace que sale de la cabeza
+vacunacion.siguiente = null;
+
+console.log("\n--- Cadena interrumpida (enlace de la cabeza cortado) ---");
 recorrerAtenciones(cabeza);
 
-// Prueba 2: romper un enlace
-controlPeso.siguiente = null;
-
-console.log("\n--- Cadena interrumpida ---");
-recorrerAtenciones(cabeza);
+// Prueba 3: restablecer el enlace
+vacunacion.siguiente = controlPeso;
 
 // Prueba 3: recuperar el enlace
 controlPeso.siguiente = limpiezaDental;
