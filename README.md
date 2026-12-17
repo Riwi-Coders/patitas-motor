@@ -39,8 +39,80 @@ cabeza → [Vacunación] → null        [Control de peso] → [Limpieza dental]
 Razón: la lista solo se recorre siguiendo `siguiente` desde la cabeza. Si se corta ese
 enlace, los otros nodos siguen existiendo pero ya no se pueden alcanzar.
 
-### MiniReto 2
+### MiniReto 2 — La lista cuida sus extremos
 
-Seis combinaciones probadas en pruebas/lista.js: insertar al inicio y al final con la
-lista vacía, con un nodo y con varios. En todas se revisa el orden, la cabeza, la cola
-y el tamaño.
+`ListaEnlazada` guarda `cabeza`, `cola` y `tamanio`. Gracias a la `cola`, agregar al final no necesita recorrer la lista.
+
+Seis combinaciones probadas en `pruebas/lista.js` (cada una con una lista nueva): insertar al inicio y al final con la lista vacía, con un nodo y con varios. En todas se revisa el orden, la cabeza, la cola y el tamaño.
+
+**Qué cambia en cada combinación** (c = cabeza, f = cola, t = tamanio):
+
+```
+1. INICIO, lista vacía
+   antes:   c→null, f→null, t=0
+   después: c,f→[A], t=1            (cabeza y cola apuntan al nuevo)
+
+2. INICIO, un nodo
+   antes:   c,f→[A], t=1
+   después: c→[B]→[A]←f, t=2        (B.siguiente = cabeza; cabeza = B; la cola no cambia)
+
+3. INICIO, varios
+   antes:   c→[A]→[B]←f, t=2
+   después: c→[C]→[A]→[B]←f, t=3    (solo cambia la cabeza)
+
+4. FINAL, lista vacía
+   antes:   c→null, f→null, t=0
+   después: c,f→[A], t=1            (cabeza y cola apuntan al nuevo)
+
+5. FINAL, un nodo
+   antes:   c,f→[A], t=1
+   después: c→[A]→[B]←f, t=2        (A.siguiente = B; cola = B; la cabeza no cambia)
+
+6. FINAL, varios
+   antes:   c→[A]→[B]←f, t=2
+   después: c→[A]→[B]→[C]←f, t=3    (solo cambia la cola)
+```
+
+Regla: en lista vacía cambian las dos referencias. Al insertar al inicio solo cambia la cabeza, y al final solo cambia la cola.
+
+**Métodos de recorrido**
+
+- `recorrer(callback)`: la lista controla el recorrido (empieza en `this.cabeza` y avanza con `siguiente` hasta `null`) y la función que recibe decide qué hacer con cada dato. Así el mismo método sirve para imprimir motivos o sumar costos.
+- `aArreglo()`: usa `recorrer` con una función que va guardando cada dato en un arreglo. Sirve para comparar resultados en las pruebas.
+- `estaVacia()` y `obtenerTamanio()`: devuelven si la lista no tiene nodos y cuántos tiene.
+
+**Complejidad**
+
+| Operación | Complejidad |
+|---|---|
+| `agregarAlInicio` / `agregarAlFinal` | O(1) |
+| `recorrer` / `aArreglo` | O(n) |
+| `estaVacia` / `obtenerTamanio` | O(1) |
+
+**Cómo ejecutar las pruebas**
+
+```bash
+node pruebas/lista.js
+```
+
+### MiniReto 3 — Insertar y eliminar sin perder el resto
+
+`buscar(condicion)` devuelve el primer dato que cumple o `null`. `insertarDespuesDe(condicion, dato)` primero enlaza el nodo nuevo con el sucesor y después cambia el enlace del anterior; si se hiciera al revés se perdería el resto de la lista. `eliminar(condicion)` devuelve el dato eliminado o `null`.
+
+```
+CABEZA   c→[A]→[B]→[C]←f   ⇒ cabeza = A.siguiente           c→[B]→[C]←f
+MEDIO    c→[A]→[B]→[C]←f   ⇒ A.siguiente = B.siguiente      c→[A]→[C]←f
+COLA     c→[A]→[B]→[C]←f   ⇒ cola = B; B.siguiente = null   c→[A]→[B]←f
+ÚNICO    c,f→[A]           ⇒ cabeza = null; cola = null     (vacía)
+```
+
+**¿Por qué quitar la cola exige recorrer?** Cada nodo solo conoce a su sucesor. La cola no sabe quién la apunta, así que hay que partir de la cabeza hasta el nodo anterior a la cola: O(n).
+
+Seis situaciones probadas en `pruebas/eliminar.js`: vacía, único nodo, cabeza, cola, dato ausente e insertar después de la cola.
+
+| Operación | Complejidad |
+|---|---|
+| `buscar` | O(n) |
+| `insertarDespuesDe` | O(n) buscar + O(1) enlazar |
+| `eliminar` cabeza | O(1) |
+| `eliminar` medio o cola | O(n) |
