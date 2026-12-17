@@ -204,3 +204,17 @@ node pruebas/simulacion.js
 ```bash
 node pruebas/editor.js
 ```
+
+### MiniReto 8 — Recepción, editor e historiales conectados
+
+Cada atención terminada en `src/simulacion.js` pasa por `Editor`. La simulación registra a propósito la atención de Nala en la mascota equivocada (Rocky), la deshace y la vuelve a registrar en la correcta. Al cierre quedan **siete** atenciones, una por mascota. Si aparecieran ocho, la entrada equivocada no se retiró antes de guardar la correcta.
+
+```bash
+node src/simulacion.js
+```
+
+| Estructura | Principio | Uso | Complejidades |
+|---|---|---|---|
+| `ListaEnlazada` | Secuencial | Historial de cada mascota | agregar inicio/final O(1); buscar, eliminar medio/cola O(n) |
+| `Cola` | FIFO | Turnos de urgencias y generales | encolar O(1); desencolar O(1) |
+| `Pila` | LIFO | Deshacer y rehacer | apilar O(1); desapilar O(1) |

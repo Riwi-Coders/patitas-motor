@@ -47,5 +47,8 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 ### MiniReto 6:
   Usé Claude para Recepcion y la lógica del reloj de la simulación. Comprobé con pruebas/simulacion.js y comparé la tabla de salida con la de la guía (esperas 0, 10, 15, 0, 75, 80, 80 y promedios 8,33 y 58,75). Aprendí que una urgencia solo pasa primero cuando el consultorio se libera, y que quien llega justo en ese minuto ya cuenta como presente.
 
-### MiniReto 6:
+### MiniReto 7:
   Usé Claude para Pila, Editor y los métodos indiceDe e insertarEnPosicion. Comprobé con pruebas/editor.js los ocho pasos de Moodle. Aprendí que la pila da lo último que hice primero (LIFO), que hay que guardar la posición para deshacer una eliminación del medio, y que una acción nueva vacía la pila de rehacer.
+
+### MiniReto 8:
+  Usé Claude para conectar simulacion.js con Editor y RegistroClinico. Comprobé que al cierre hay siete atenciones y que Rocky conserva solo la suya. Aprendí que deshacer deja los historiales consistentes cuando se corrige un error de registro.
