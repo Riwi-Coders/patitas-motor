@@ -17,9 +17,20 @@
 | Prueba | Nodos recorridos | Costo total |
 |---|---:|---:|
 | Cadena completa | 3 | $275.000 |
-| Cadena interrumpida | 2 | $125.000 |
+| Cadena interrumpida | 1 | $85.000 |
 | Cadena restaurada | 3 | $275.000 |
 
 **Conclusión**
 
 Una cadena de nodos permite recorrer información siguiendo referencias. Modificar la propiedad `siguiente` cambia la conexión entre los nodos, mientras que reasignar la variable `actual` permite recorrerlos sin modificar la estructura original.
+
+### MiniReto 2: La lista cuida sus extremos
+
+- ¿Para qué usé la IA y qué problema tenía? Tenía escrita la ListaEnlazada y necesitaba
+  saber qué pruebas pedía la guía y revisar mi MiniReto 1.
+- ¿Qué le pregunté exactamente? Le pedí que me ayudara a seguir la guía paso a paso.
+- ¿Cómo comprobé su respuesta? Ejecuté pruebas/lista.js y comparé cada una de las 6
+  combinaciones con lo esperado. Revisé la guía y vi que debía cortar el enlace de la cabeza.
+- ¿Qué usé, cambié o descarté? Usé la estructura de pruebas con una lista nueva por caso.
+  Cambié pruebas/nodos.js para cortar el enlace de la cabeza. Mi código de ListaEnlazada
+  no cambió.
