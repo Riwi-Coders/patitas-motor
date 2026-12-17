@@ -132,3 +132,27 @@ El contador de atenciones y la suma de dinero responden preguntas distintas: el 
 | Acceder al elemento k | O(k), hasta O(n) | O(1) por índice |
 | Buscar por condición | O(n) peor caso | O(n) peor caso |
 | Quitar la primera atención | O(1) al mover la cabeza | O(n) con `shift` |
+
+## Día 2 — Recepción, colas y pilas
+
+### MiniReto 5 — Cola de espera (FIFO)
+
+`Cola` reutiliza `Nodo` y mantiene dos referencias: por el **frente** sale el turno más antiguo y por el **final** entra el nuevo (primero en entrar, primero en salir).
+
+```
+encolar Lola, Toby, Mía:     frente→[Lola]→[Toby]→[Mía]←final
+desencolar (sale Lola):      frente→[Toby]→[Mía]←final
+desencolar el último turno:  frente = null, final = null
+```
+
+- **Encolar O(1):** `final.siguiente = nuevo; final = nuevo`, sin recorrer nada.
+- **Desencolar O(1):** `frente = frente.siguiente`. Si no queda nadie, `final = null`.
+- `verFrente` devuelve el turno sin sacarlo. Desencolar en cola vacía devuelve `null`.
+- **Arreglo con `shift`:** `push` es O(1) amortizado, pero `shift` es O(n) porque desplaza todos los elementos.
+
+Tiempos con 100.000 turnos (`node src/medirCola.js`):
+
+| Estructura | Encolar (ms) | Desencolar (ms) |
+|---|---:|---:|
+| Cola con nodos | 6.447ms | 3.056ms |
+| Arreglo (`push` / `shift`) | 4.966ms | 647.25ms |

@@ -40,3 +40,6 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 
 ### MiniReto 4:
   Usé Claude en modo acelerado para RegistroClinico y la lógica de ultimaVacunacion. Comprobé con node src/reporte.js los totales de la guía (275.000, 265.000, 280.000) y con una prueba de dos vacunas. Aprendí que buscar devuelve la primera coincidencia, así que para la última vacuna hay que recorrer y guardar la más reciente. También que el costo 0 no se descarta al contar atenciones.
+
+### MiniReto 5:
+  Usé Claude para el código de Cola y el script de medición. Comprobé con pruebas/cola.js (cinco turnos y el caso de sacar el último) y con medirCola.js. Aprendí que la cola con dos referencias hace encolar y desencolar en O(1), y que shift en un arreglo es O(n).
