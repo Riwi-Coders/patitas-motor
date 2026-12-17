@@ -43,3 +43,6 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 
 ### MiniReto 5:
   Usé Claude para el código de Cola y el script de medición. Comprobé con pruebas/cola.js (cinco turnos y el caso de sacar el último) y con medirCola.js. Aprendí que la cola con dos referencias hace encolar y desencolar en O(1), y que shift en un arreglo es O(n).
+
+### MiniReto 6:
+  Usé Claude para Recepcion y la lógica del reloj de la simulación. Comprobé con pruebas/simulacion.js y comparé la tabla de salida con la de la guía (esperas 0, 10, 15, 0, 75, 80, 80 y promedios 8,33 y 58,75). Aprendí que una urgencia solo pasa primero cuando el consultorio se libera, y que quien llega justo en ese minuto ya cuenta como presente.

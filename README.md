@@ -156,3 +156,28 @@ Tiempos con 100.000 turnos (`node src/medirCola.js`):
 |---|---:|---:|
 | Cola con nodos | 6.447ms | 3.056ms |
 | Arreglo (`push` / `shift`) | 4.966ms | 647.25ms |
+
+### MiniReto 6 — Dos colas y un reloj
+
+`Recepcion` tiene una cola de **urgencias** y otra de **consultas generales**. `registrarLlegada` elige la fila según el tipo y `llamarSiguiente` revisa primero las urgencias. Dentro de cada fila se conserva el orden de llegada (FIFO).
+
+En `src/simulacion.js` hay un consultorio y atenciones de 20 minutos. Cuando el consultorio se libera: si nadie espera, el reloj salta a la próxima llegada; se incorporan todos los que llegaron hasta ese minuto, **incluido ese mismo minuto**; y se llama al siguiente.
+
+**Traza a mano:**
+
+| Reloj | Esperan (urgencias / generales) | Entra | Espera |
+|---|---|---|---:|
+| 08:00 | — / Toby | Toby | 0 |
+| 08:20 | Luna / Max, Simón | Luna (urgencia primero) | 10 |
+| 08:40 | Kira / Max, Simón, Nala | Kira | 15 |
+| 09:00 | Rocky / Max, Simón, Nala | Rocky (llegó justo a las 09:00) | 0 |
+| 09:20 | — / Max, Simón, Nala | Max | 75 |
+| 09:40 | — / Simón, Nala | Simón | 80 |
+| 10:00 | — / Nala | Nala | 80 |
+
+Promedios: urgencias (10 + 15 + 0) / 3 ≈ **8,33 min**; generales (0 + 75 + 80 + 80) / 4 = **58,75 min**. Sin espera: 1 urgencia (Rocky) y 1 general (Toby).
+
+```bash
+node src/simulacion.js
+node pruebas/simulacion.js
+```
