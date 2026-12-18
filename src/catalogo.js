@@ -37,4 +37,63 @@ function profundidad(cat) {
     return 1 + mayor;
 }
 
-module.exports = { catalogo, servicio, categoria, pesos, contarServicios, listarCatalogo, profundidad };
+function buscarServicio(cat, nombre) {
+    const propio = cat.servicios.find((s) => s.nombre === nombre);
+    if (propio) return propio;
+    for (const hija of cat.subcategorias) {
+        const encontrado = buscarServicio(hija, nombre);
+        if (encontrado !== null) return encontrado;   // se propaga de inmediato
+    }
+    return null;
+}
+
+function rutaDeServicio(cat, nombre) {
+    if (cat.servicios.some((s) => s.nombre === nombre)) return [cat.nombre, nombre];
+    for (const hija of cat.subcategorias) {
+        const camino = rutaDeServicio(hija, nombre);
+        if (camino !== null) return [cat.nombre, ...camino];   // antepone su nombre
+    }
+    return null;
+}
+
+function buscarCategoria(cat, nombre) {
+    if (cat.nombre === nombre) return cat;
+    for (const hija of cat.subcategorias) {
+        const r = buscarCategoria(hija, nombre);
+        if (r !== null) return r;
+    }
+    return null;
+}
+
+function sumaPrecios(cat) {
+    let total = 0;
+    for (const s of cat.servicios) total += s.precio;
+    for (const hija of cat.subcategorias) total += sumaPrecios(hija);
+    return total;
+}
+
+// El 10 % se aplica UNA sola vez, al final, sobre toda la rama.
+function precioPaquete(cat) {
+    return Math.round(sumaPrecios(cat) * 0.9);
+}
+
+// Contraste incorrecto: descuenta en cada nivel.
+function precioPaqueteMalDescontado(cat) {
+    let total = 0;
+    for (const s of cat.servicios) total += s.precio;
+    for (const hija of cat.subcategorias) total += precioPaqueteMalDescontado(hija);
+    return Math.round(total * 0.9);
+}
+
+function serviciosEnRango(cat, minimo, maximo) {
+    const r = cat.servicios.filter((s) => s.precio >= minimo && s.precio <= maximo);
+    for (const hija of cat.subcategorias) r.push(...serviciosEnRango(hija, minimo, maximo));
+    return r;
+}
+
+module.exports = {
+    catalogo, servicio, categoria, pesos,
+    contarServicios, listarCatalogo, profundidad,
+    buscarServicio, rutaDeServicio, buscarCategoria,
+    precioPaquete, precioPaqueteMalDescontado, serviciosEnRango,
+};

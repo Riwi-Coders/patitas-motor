@@ -241,3 +241,21 @@ contarServicios(Cirugías)                    0 propios, espera a sus hijas
  └─ contarServicios(Limpieza dental)         1 propio, sin hijas → devuelve 1
  devuelve 0 + 2 + 1 = 3
 ```
+
+### MiniReto 10 — Buscar un servicio y calcular un paquete
+
+- `buscarServicio`: devuelve el objeto o `null`. Si una rama lo encuentra, el resultado se propaga de inmediato.
+- `rutaDeServicio`: cada categoría antepone su nombre al camino que recibió de su hija. Ruta a Gata: `Patitas › Cirugías › Esterilización › Gata`. Peluquería devuelve `null`.
+- `precioPaquete`: ahora lo que se acumula es el precio de toda la rama, y el descuento del 10 % se aplica **una sola vez**.
+- `serviciosEnRango`: incluye ambos límites. Entre 80.000 y 150.000 hay cinco servicios.
+
+| Forma | Cálculo | Resultado |
+|---|---|---|
+| Correcta | (280.000 + 350.000 + 150.000) × 0,9 | **702.000 COP** |
+| Descuento en cada nivel | ((630.000 × 0,9) + (150.000 × 0,9)) × 0,9 | 631.800 COP |
+
+| Llamada | Qué aporta | Devuelve |
+|---|---|---|
+| Esterilización | Gata y Perra | 2 servicios |
+| Limpieza dental | Con anestesia | 1 servicio |
+| Cirugías | 0 propios + 2 + 1 | 3 servicios |
