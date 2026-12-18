@@ -218,3 +218,26 @@ node src/simulacion.js
 | `ListaEnlazada` | Secuencial | Historial de cada mascota | agregar inicio/final O(1); buscar, eliminar medio/cola O(n) |
 | `Cola` | FIFO | Turnos de urgencias y generales | encolar O(1); desencolar O(1) |
 | `Pila` | LIFO | Deshacer y rehacer | apilar O(1); desapilar O(1) |
+
+## Día 3 — Recursión y cierre
+
+### MiniReto 9 — Contar, listar y medir la profundidad
+
+Cada categoría tiene servicios propios y puede contener subcategorías con la misma forma, por eso cada llamada recursiva le encarga a una subcategoría una parte más pequeña de la misma pregunta.
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios` | categoría sin hijas: solo sus propios | cada subcategoría | propios + suma de lo que devuelve cada hija |
+| `listarCatalogo(cat, nivel)` | categoría sin hijas | cada subcategoría con `nivel + 1` | imprimir la categoría y luego sus ramas, con sangría |
+| `profundidad` | sin hijas → 1 nivel | cada subcategoría | 1 + la mayor profundidad de las hijas |
+
+Catálogo original: **9 servicios y 3 niveles**. Al agregar Oftalmología bajo Especializada: **10 servicios y 4 niveles**, sin cambiar las funciones.
+
+**Pila de llamadas de `contarServicios(Cirugías)`:**
+
+```
+contarServicios(Cirugías)                    0 propios, espera a sus hijas
+ ├─ contarServicios(Esterilización)          2 propios, sin hijas → devuelve 2
+ └─ contarServicios(Limpieza dental)         1 propio, sin hijas → devuelve 1
+ devuelve 0 + 2 + 1 = 3
+```

@@ -52,3 +52,6 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 
 ### MiniReto 8:
   Usé Claude para conectar simulacion.js con Editor y RegistroClinico. Comprobé que al cierre hay siete atenciones y que Rocky conserva solo la suya. Aprendí que deshacer deja los historiales consistentes cuando se corrige un error de registro.
+
+### MiniReto 8:
+  Usé Claude para el código de las tres funciones recursivas. Comprobé con pruebas/catalogo.js los 9 servicios, los 3 niveles y el caso con Oftalmología (10 y 4). Aprendí que toda recursión se piensa con caso base, reducción y combinación.
