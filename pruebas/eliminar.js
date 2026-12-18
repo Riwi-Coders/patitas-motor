@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 function crear(...motivos) {
     const l = new ListaEnlazada();

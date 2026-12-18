@@ -1,5 +1,5 @@
-const Recepcion = require("../src/Recepcion");
-const { simular, llegadas, promedio } = require("../src/simulacion");
+const Recepcion = require("../src/dominio/Recepcion");
+const { simular, ejecutarSimulacion, llegadas, promedio } = require("../src/simulacion");
 
 const rec = new Recepcion();
 console.log("1. Sala vacía:", rec.llamarSiguiente(), "(esperado: null)");

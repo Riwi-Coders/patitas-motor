@@ -1,4 +1,4 @@
-const RegistroClinico = require("../src/RegistroClinico");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
 
 const r = new RegistroClinico();
 r.registrarAtencion("Rex", { fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 });

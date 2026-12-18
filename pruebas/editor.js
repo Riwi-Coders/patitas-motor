@@ -1,6 +1,6 @@
-const Pila = require("../src/Pila");
-const Editor = require("../src/Editor");
-const RegistroClinico = require("../src/RegistroClinico");
+const Pila = require("../src/estructuras/Pila");
+const Editor = require("../src/dominio/Editor");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
 
 const p = new Pila();
 console.log("Pila vacía:", p.desapilar(), p.verTope(), "(esperado: null null)");

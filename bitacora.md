@@ -1,5 +1,56 @@
 # Bitácora de desarrollo
 
+## Cómo ejecutar
+
+Solo requiere Node.js, sin dependencias.
+
+```bash
+node demo.js              # demostración con cinco secciones numeradas
+node pruebas/todo.js      # un caso normal y uno borde por estructura
+node src/reporte.js       # historiales de Lola, Toby y Mía
+node src/simulacion.js    # simulación de recepción
+```
+
+## Estructura del proyecto
+
+```
+patitas-motor/
+├── demo.js
+├── src/
+│   ├── estructuras/   Nodo, ListaEnlazada, Cola, Pila
+│   ├── dominio/       RegistroClinico, Recepcion, Editor, catalogo
+│   ├── reporte.js, simulacion.js, medirCola.js, medirRecursion.js
+├── pruebas/
+├── README.md
+└── bitacora.md
+```
+
+## Estructuras: principio, uso y complejidades
+
+| Estructura | Principio | Uso | Operaciones y complejidad |
+|---|---|---|---|
+| `ListaEnlazada` | Secuencial | Historial de cada mascota | agregar inicio/final O(1); buscar O(n); eliminar cabeza O(1), cola/medio O(n) |
+| `Cola` | FIFO | Turnos de urgencias y generales | encolar O(1); desencolar O(1) |
+| `Pila` | LIFO | Deshacer y rehacer | apilar O(1); desapilar O(1) |
+| Categorías (recursión) | Jerárquico | Catálogo de servicios | contar, buscar, sumar: O(n) en nodos y servicios |
+
+## Qué aportó cada MiniReto y por qué esa estructura
+
+| # | Aporte | Estructura y por qué |
+|---:|---|---|
+| 1 | Enlaces y recorrido con `while` | `Nodo`: base de todo |
+| 2 | Insertar al inicio y final en O(1) | Lista con cabeza y cola |
+| 3 | Insertar y eliminar sin perder el resto | Lista simple: quitar la cola exige recorrer |
+| 4 | Un historial por mascota | `Map` + lista: acceso por nombre y orden cronológico |
+| 5 | Cola de espera | Cola con nodos: `shift` del arreglo es O(n) |
+| 6 | Prioridad de urgencias con reloj | Dos colas: FIFO dentro de cada tipo |
+| 7 | Deshacer y rehacer | Dos pilas: lo último que se hizo se deshace primero |
+| 8 | Integración de las tres estructuras | Simulación + editor + historiales |
+| 9 | Contar, listar y profundidad | Recursión sobre subcategorías de la misma forma |
+| 10 | Ruta, paquete y rango | Recursión que cambia qué acumula |
+| 11 | Recursión sobre la lista | Se usa la iterativa: la recursiva agota la pila |
+| 12 | Demo y pruebas | Separar estructuras genéricas de dominio |
+
 ## Semana 2 — Día 1
 
 ### MiniReto 1: Conectar tres nodos a mano
@@ -59,5 +110,8 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 ### MiniReto 10:
   Usé Claude para buscarServicio, rutaDeServicio, precioPaquete y serviciosEnRango. Comprobé la ruta a Gata, el paquete de Cirugías (702.000 contra 631.800 con descuento repetido) y el rango. Aprendí a propagar el resultado apenas una rama encuentra lo buscado y a cambiar qué se acumula sin cambiar la forma de la recursión.
 
-### MiniReto 10:
+### MiniReto 11:
   Usé Claude para los métodos recursivos de la lista y los scripts de medición. Comprobé con pruebas/recursion.js y provoqué el RangeError con 100.000 nodos. Aprendí que la recursión sobre una lista gasta un marco de pila por nodo (O(n) de memoria) y que imprimirAlReves imprime al regresar de la llamada.
+
+### MiniReto 12:
+  Usé Claude para el demo.js, pruebas/todo.js y el comando para mover carpetas. Comprobé que node pruebas/todo.js da todo OK y que node demo.js muestra las cinco secciones, también desde un clon limpio. Aprendí a separar estructuras genéricas de lógica del dominio y a corregir rutas relativas con require.

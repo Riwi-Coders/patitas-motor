@@ -1,6 +1,6 @@
-const RegistroClinico = require("./RegistroClinico");
-const Editor = require("./Editor");
-const Recepcion = require("./Recepcion");
+const RegistroClinico = require("./dominio/RegistroClinico");
+const Editor = require("./dominio/Editor");
+const Recepcion = require("./dominio/Recepcion");
 
 const DURACION = 20; // minutos por atención, un solo consultorio
 
@@ -104,4 +104,4 @@ function ejecutarSimulacion({ conError = true } = {}) {
     return { resultados, recepcion, registro, editor };
 }
 
-module.exports = { simular, llegadas, promedio, aHora, aMinutos };
+module.exports = { simular, ejecutarSimulacion, llegadas, promedio, aHora, aMinutos };

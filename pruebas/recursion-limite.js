@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 const l = new ListaEnlazada();
 for (let i = 0; i < 100000; i++) l.agregarAlFinal({ motivo: "M" + i, costo: 1 });

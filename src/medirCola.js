@@ -1,4 +1,4 @@
-const Cola = require("./Cola");
+const Cola = require("./estructuras/Cola");
 
 const N = 100000;
 const turnos = Array.from({ length: N }, (_, i) => ({ mascota: "M" + i }));

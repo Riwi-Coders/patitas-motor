@@ -2,7 +2,7 @@ const {
     catalogo, servicio, categoria, contarServicios, listarCatalogo, profundidad,
     buscarServicio, rutaDeServicio, buscarCategoria,
     precioPaquete, precioPaqueteMalDescontado, serviciosEnRango,
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 console.log("1. Servicios:", contarServicios(catalogo), "(esperado: 9)");
 console.log("2. Niveles:", profundidad(catalogo), "(esperado: 3)");
