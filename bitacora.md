@@ -56,5 +56,8 @@ Una cadena de nodos permite recorrer información siguiendo referencias. Modific
 ### MiniReto 9:
   Usé Claude para el código de las tres funciones recursivas. Comprobé con pruebas/catalogo.js los 9 servicios, los 3 niveles y el caso con Oftalmología (10 y 4). Aprendí que toda recursión se piensa con caso base, reducción y combinación.
 
-### MiniReto 9:
+### MiniReto 10:
   Usé Claude para buscarServicio, rutaDeServicio, precioPaquete y serviciosEnRango. Comprobé la ruta a Gata, el paquete de Cirugías (702.000 contra 631.800 con descuento repetido) y el rango. Aprendí a propagar el resultado apenas una rama encuentra lo buscado y a cambiar qué se acumula sin cambiar la forma de la recursión.
+
+### MiniReto 10:
+  Usé Claude para los métodos recursivos de la lista y los scripts de medición. Comprobé con pruebas/recursion.js y provoqué el RangeError con 100.000 nodos. Aprendí que la recursión sobre una lista gasta un marco de pila por nodo (O(n) de memoria) y que imprimirAlReves imprime al regresar de la llamada.

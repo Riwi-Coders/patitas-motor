@@ -124,6 +124,33 @@ class ListaEnlazada {
         anterior.siguiente = nuevoNodo;
         this.tamanio++;
     }
+    
+    tamanioRecursivo(){ return this._tamanioDesde(this.cabeza); }
+    _tamanioDesde(nodo){
+        if (nodo === null) return 0;                       // caso base: final de la cadena
+        return 1 + this._tamanioDesde(nodo.siguiente);
+    }
+
+    costoTotalRecursivo(){ return this._costoDesde(this.cabeza); }
+    _costoDesde(nodo){
+        if (nodo === null) return 0;
+        return nodo.dato.costo + this._costoDesde(nodo.siguiente);
+    }
+
+    buscarRecursivo(condicion){ return this._buscarDesde(this.cabeza, condicion); }
+    _buscarDesde(nodo, condicion){
+        if (nodo === null) return null;                    // llegó al final sin encontrar
+        if (condicion(nodo.dato)) return nodo.dato;
+        return this._buscarDesde(nodo.siguiente, condicion);
+    }
+
+    // Primero visita el siguiente y recién cuando REGRESA imprime el actual: sale lo más reciente primero.
+    imprimirAlReves(){ this._alReves(this.cabeza); }
+    _alReves(nodo){
+        if (nodo === null) return;
+        this._alReves(nodo.siguiente);
+        console.log(nodo.dato.motivo);
+    }
 }
 
 module.exports = ListaEnlazada;

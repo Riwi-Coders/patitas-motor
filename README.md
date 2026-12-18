@@ -259,3 +259,19 @@ contarServicios(Cirugías)                    0 propios, espera a sus hijas
 | Esterilización | Gata y Perra | 2 servicios |
 | Limpieza dental | Con anestesia | 1 servicio |
 | Cirugías | 0 propios + 2 + 1 | 3 servicios |
+
+### MiniReto 11 — Recorrer el historial con llamadas recursivas
+
+`ListaEnlazada` tiene `tamanioRecursivo`, `costoTotalRecursivo`, `buscarRecursivo` e `imprimirAlReves`. Cada método llama a una auxiliar que recibe un nodo; si el nodo es `null`, llegó al final (devuelve 0, o `null` en la búsqueda).
+
+`imprimirAlReves` visita primero el siguiente nodo e imprime el actual cuando regresa la llamada: sale la atención más reciente primero, sin arreglos ni pilas explícitas.
+
+| Operación | Tiempo | Memoria auxiliar | Medición (5.000 nodos, x1000) |
+|---|---|---|---|
+| Tamaño almacenado | O(1) | O(1) | 0.249ms |
+| Costo iterativo | O(n) | O(1) | 24.091ms |
+| Costo recursivo | O(n) | O(n) pila de llamadas | 50.024ms |
+
+Con 100.000 atenciones, `tamanioRecursivo()` termina con `RangeError: Maximum call stack size exceeded`: cada nodo ocupa un marco en la pila de llamadas. Obtener un tamaño ya almacenado cuesta O(1); contarlo visitando n nodos cuesta O(n).
+
+**Versión usada en el motor:** la iterativa y el tamaño almacenado, porque no se rompen con historiales largos y usan memoria constante. La recursión se reserva para estructuras ramificadas como el catálogo, cuya profundidad es pequeña.
